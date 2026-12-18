@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SmartCard AR</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>SmartCard AR</h1>
+    <p>Create your digital business card</p>
+
+    <div class="container">
+
+        <div class="form">
+            <h2>Enter Your Details</h2>
+
+            <input id="name" placeholder="Your Name">
+            <input id="role" placeholder="Your Designation">
+            <input id="college" placeholder="College Name">
+            <input id="email" placeholder="Email Address">
+            <input id="phone" placeholder="Phone Number">
+            <input id="skills" placeholder="Your Skills">
+            <input type="file" id="photo" accept="image/*">
+
+            <button onclick="generateCard()">
+                Generate Card
+            </button>
+            <button onclick="downloadCard()">Download Card</button>
+        </div>
+
+        
+<div class="card" id="card">
+
+    <div class="profile">
+        <img id="displayPhoto"
+             src="https://placehold.co/100x100"
+             alt="Profile Photo">
+    </div>
+
+    <h2 id="displayName">Your Name</h2>
+
+    <h4 id="displayRole">Your Designation</h4>
+
+    <div class="details">
+        <p id="displayCollege">Your College</p>
+        <p id="displayEmail">Your Email</p>
+        <p id="displayPhone">Your Phone</p>
+        <p id="displaySkills">Your Skills</p>
+    </div>
+
+    <h5>SMARTCARD AR</h5>
+
+</div>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

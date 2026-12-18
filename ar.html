@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SmartCard AR Experience</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <!-- A-Frame library -->
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+
+    <!-- MindAR library -->
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+</head>
+
+<body>
+
+    <a-scene
+        mindar-image="imageTargetSrc: ./targets.mind;"
+        color-space="sRGB"
+        renderer="colorManagement: true"
+        vr-mode-ui="enabled: false"
+        device-orientation-permission-ui="enabled: false">
+
+        <a-camera position="0 0 0"
+                  look-controls="enabled: false">
+        </a-camera>
+
+        <!-- Business card image target -->
+        <a-entity mindar-image-target="targetIndex: 0">
+
+            <!-- 3D object -->
+           
+            <!-- Welcome text -->
+           <!-- Digital card background -->
+<a-plane
+    position="0 0 0"
+    width="1.1"
+    height="0.7"
+    color="#142d4e"
+    material="opacity: 0.95; transparent: true">
+</a-plane>
+
+<!-- Personal details -->
+<a-text
+    id="cardInfo"
+    value="MY SMART CARD"
+    position="-0.48 0.10 0.02"
+    color="#ffffff"
+    width="1.1"
+    align="left"
+    wrap-count="22"
+    scale="0.8 0.8 0.8">
+</a-text>
+        </a-entity>
+
+    </a-scene>
+
+<script>
+    let savedData = localStorage.getItem("cardData");
+
+    if (savedData) {
+        let card = JSON.parse(savedData);
+
+        let details =
+            card.name + "\n" +
+            card.role + "\n" +
+            card.college + "\n" +
+            card.email + "\n" +
+            card.phone + "\n" +
+            "Skills: " + card.skills;
+
+        document.getElementById("cardInfo")
+            .setAttribute("value", details);
+    }
+</script>
+</body>
+</html>

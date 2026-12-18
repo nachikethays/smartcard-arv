@@ -1,0 +1,147 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eef2f7;
+    text-align: center;
+    margin: 0;
+}
+
+header {
+    background-color: #142d4e;
+    color: white;
+    padding: 25px;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 35px;
+    padding: 40px;
+}
+
+.form, .card {
+    width: 300px;
+    padding: 25px;
+    border-radius: 15px;
+    background-color: white;
+    box-shadow: 0 4px 12px #0002;
+}
+
+input {
+    width: 90%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+button {
+    background-color: #142d4e;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+button:hover {
+    background-color: #24568b;
+}
+
+.card {
+    background-color: #142d4e;
+    color: white;
+    min-height: 230px;
+    overflow-wrap: anywhere;
+}
+
+.card {
+    background: linear-gradient(135deg, #142d4e, #315b87);
+    color: white;
+    width: 330px;
+    min-height: 300px;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.profile img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+}
+
+.card h2 {
+    margin-bottom: 5px;
+    font-size: 25px;
+}
+
+.card h4 {
+    color: #c9ddf5;
+    margin-top: 5px;
+}
+
+.details {
+    margin-top: 25px;
+    line-height: 1.5;
+}
+
+.card h5 {
+    margin-top: 25px;
+    letter-spacing: 3px;
+    color: #b5cce7;
+}
+
+
+/* Profile photo */
+.profile img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+}
+
+/* Business card design */
+.card {
+    background: linear-gradient(135deg, #142d4e, #315b87);
+    color: white;
+    width: 330px;
+    min-height: 300px;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* Name */
+.card h2 {
+    margin-bottom: 5px;
+    font-size: 25px;
+}
+
+/* Designation */
+.card h4 {
+    color: #c9ddf5;
+    margin-top: 5px;
+}
+
+/* Personal details */
+.details {
+    margin-top: 25px;
+    line-height: 1.5;
+}
+
+/* Footer */
+.card h5 {
+    margin-top: 25px;
+    letter-spacing: 3px;
+    color: #b5cce7;
+}
+
