@@ -8,42 +8,40 @@ import {
 
 console.log("AR.JS FILE LOADED SUCCESSFULLY!");
 
-
-// STEP 1: Get Firebase document ID
+// =====================================
+// 1. GET FIREBASE DOCUMENT ID
+// =====================================
 
 const urlParams = new URLSearchParams(window.location.search);
-
 const cardId = urlParams.get("id");
 
 console.log("Card ID detected:", cardId);
 
-
-// STEP 2: Load card details from Firebase
+// =====================================
+// 2. LOAD CARD DETAILS FROM FIREBASE
+// =====================================
 
 async function loadCard() {
 
-    console.log("loadCard function started");
+    console.log("Loading SmartCard...");
+
+    const status = document.getElementById("status");
 
     try {
 
-        document.getElementById("status").innerText =
-            "Fetching your SmartCard...";
+        status.innerText = "Fetching your SmartCard...";
+
+        if (!cardId) {
+            throw new Error("No business card ID found in this link.");
+        }
 
         const cardRef = doc(db, "cards", cardId);
-
         const cardSnap = await getDoc(cardRef);
 
-        console.log(
-            "Firebase document retrieved:",
-            cardSnap.exists()
-        );
+        console.log("Firebase document retrieved:", cardSnap.exists());
 
         if (!cardSnap.exists()) {
-
-            document.getElementById("status").innerText =
-                "Business card not found.";
-
-            return;
+            throw new Error("Business card not found.");
         }
 
         const card = cardSnap.data();
@@ -54,22 +52,21 @@ async function loadCard() {
             throw new Error("AR target URL is missing.");
         }
 
-        document.getElementById("status").innerText =
-            "SmartCard loaded: " + card.name;
+        status.innerText = "Preparing AR experience...";
 
         createARScene(card);
 
     } catch (error) {
 
-        console.error("Firebase loading error:", error);
+        console.error("Card loading error:", error);
 
-        document.getElementById("status").innerText =
-            "Could not load the business card: " + error.message;
+        status.innerText = "Error: " + error.message;
     }
 }
 
-
-// STEP 3: Create the AR scene
+// =====================================
+// 3. CREATE AR SCENE
+// =====================================
 
 function createARScene(card) {
 
@@ -77,9 +74,11 @@ function createARScene(card) {
 
     const scene = document.createElement("a-scene");
 
+    // Load the individual user's AR target
+
     scene.setAttribute(
         "mindar-image",
-        `imageTargetSrc: ${card.targetUrl};`
+        `imageTargetSrc: ${card.targetUrl}; autoStart: true;`
     );
 
     scene.setAttribute("color-space", "sRGB");
@@ -89,69 +88,129 @@ function createARScene(card) {
         "colorManagement: true"
     );
 
-    scene.setAttribute("vr-mode-ui", "enabled: false");
+    scene.setAttribute(
+        "vr-mode-ui",
+        "enabled: false"
+    );
 
     scene.setAttribute(
         "device-orientation-permission-ui",
         "enabled: false"
     );
 
-    scene.innerHTML = `
-        <a-camera
-            position="0 0 0"
-            look-controls="enabled: false">
-        </a-camera>
+    // Camera
 
-        <a-entity mindar-image-target="targetIndex: 0">
+    const camera = document.createElement("a-camera");
 
-            <a-plane
-                position="0 0 0"
-                width="1.1"
-                height="0.7"
-                color="#142d4e"
-                material="opacity: 0.95; transparent: true">
-            </a-plane>
+    camera.setAttribute("position", "0 0 0");
 
-            <a-text
-                value="${card.name}
-${card.role}
-${card.college}
-${card.email}
-${card.phone}
-Skills: ${card.skills}"
-                position="-0.48 0.10 0.02"
-                color="#ffffff"
-                width="1.1"
-                align="left"
-                wrap-count="22"
-                scale="0.8 0.8 0.8">
-            </a-text>
+    camera.setAttribute(
+        "look-controls",
+        "enabled: false"
+    );
 
-        </a-entity>
-    `;
+    scene.appendChild(camera);
+
+    // AR target entity
+
+    const target = document.createElement("a-entity");
+
+    target.setAttribute(
+        "mindar-image-target",
+        "targetIndex: 0"
+    );
+
+    // Background plane
+
+    const plane = document.createElement("a-plane");
+
+    plane.setAttribute("position", "0 0 0");
+    plane.setAttribute("width", "1.1");
+    plane.setAttribute("height", "0.7");
+    plane.setAttribute("color", "#142d4e");
+
+    plane.setAttribute(
+        "material",
+        "opacity: 0.95; transparent: true"
+    );
+
+    target.appendChild(plane);
+
+    // Card details
+
+    const details = [
+        card.name || "",
+        card.role || "",
+        card.college || "",
+        card.email || "",
+        card.phone || "",
+        "Skills: " + (card.skills || "")
+    ].join("\n");
+
+    const text = document.createElement("a-text");
+
+    text.setAttribute("value", details);
+    text.setAttribute("position", "-0.48 0.10 0.02");
+    text.setAttribute("color", "#ffffff");
+    text.setAttribute("width", "1.1");
+    text.setAttribute("align", "left");
+    text.setAttribute("wrap-count", "22");
+    text.setAttribute("scale", "0.8 0.8 0.8");
+
+    target.appendChild(text);
+
+    scene.appendChild(target);
+
+    // =====================================
+    // 4. AR DETECTION EVENTS
+    // =====================================
+
+    target.addEventListener("targetFound", () => {
+
+        console.log("SUCCESS: Business card detected!");
+
+        document.getElementById("status").innerText =
+            "Business card detected!";
+
+    });
+
+    target.addEventListener("targetLost", () => {
+
+        console.log("Business card lost.");
+
+        document.getElementById("status").innerText =
+            "Point your camera at the business card!";
+
+    });
+
+    scene.addEventListener("arReady", () => {
+
+        console.log("AR CAMERA READY!");
+
+        document.getElementById("status").innerText =
+            "Point your camera at the business card!";
+
+    });
+
+    scene.addEventListener("arError", (event) => {
+
+        console.error("AR ERROR:", event);
+
+        document.getElementById("status").innerText =
+            "Unable to start AR camera. Check camera permission.";
+
+    });
+
+    // Add scene to webpage
 
     document.getElementById("arContainer").appendChild(scene);
 
-    document.getElementById("status").innerText =
-        "Point your camera at the business card!";
-
     console.log("AR scene created successfully!");
+
 }
 
+// =====================================
+// 5. START APPLICATION
+// =====================================
 
-// STEP 4: Start loading
-
-if (cardId) {
-
-    console.log("Calling loadCard now!");
-
-    loadCard();
-
-} else {
-
-    document.getElementById("status").innerText =
-        "No business card ID found in this link.";
-
-    console.log("No card ID found!");
-}
-
+loadCard();
