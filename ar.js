@@ -129,42 +129,37 @@ target.addEventListener("targetLost", () => {
 
     // Background plane
 
-    const plane = document.createElement("a-plane");
+    // Create blue information panel
+const panel = document.createElement("a-plane");
 
-    plane.setAttribute("position", "0 0 0");
-    plane.setAttribute("width", "1.1");
-    plane.setAttribute("height", "0.7");
-    plane.setAttribute("color", "#142d4e");
+panel.setAttribute("position", "0 0 0.05");
+panel.setAttribute("width", "1.2");
+panel.setAttribute("height", "0.8");
+panel.setAttribute("material",
+    "color: #007BFF; opacity: 0.95; transparent: true; side: double");
 
-    plane.setAttribute(
-        "material",
-        "opacity: 0.95; transparent: true"
-    );
+target.appendChild(panel);
 
-    target.appendChild(plane);
+// Display business card details
+const details = [
+    card.name || "",
+    card.role || "",
+    card.college || "",
+    card.email || "",
+    card.phone || "",
+    "Skills: " + (card.skills || "")
+].join("\n");
 
-    // Card details
+const text = document.createElement("a-text");
 
-    const details = [
-        card.name || "",
-        card.role || "",
-        card.college || "",
-        card.email || "",
-        card.phone || "",
-        "Skills: " + (card.skills || "")
-    ].join("\n");
+text.setAttribute("value", details);
+text.setAttribute("position", "-0.52 0.25 0.08");
+text.setAttribute("color", "#FFFFFF");
+text.setAttribute("width", "1.1");
+text.setAttribute("align", "left");
+text.setAttribute("wrap-count", "25");
 
-    const text = document.createElement("a-text");
-
-    text.setAttribute("value", details);
-    text.setAttribute("position", "-0.48 0.10 0.02");
-    text.setAttribute("color", "#ffffff");
-    text.setAttribute("width", "1.1");
-    text.setAttribute("align", "left");
-    text.setAttribute("wrap-count", "22");
-    text.setAttribute("scale", "0.8 0.8 0.8");
-
-    target.appendChild(text);
+target.appendChild(text);
 
     scene.appendChild(target);
 
