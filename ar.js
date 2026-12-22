@@ -119,6 +119,13 @@ function createARScene(card) {
         "mindar-image-target",
         "targetIndex: 0"
     );
+    target.addEventListener("targetFound", () => {
+    console.log("TARGET FOUND!");
+});
+
+target.addEventListener("targetLost", () => {
+    console.log("TARGET LOST!");
+});
 
     // Background plane
 
