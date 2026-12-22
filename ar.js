@@ -202,7 +202,17 @@ function createARScene(card) {
     });
 
     // Add scene to webpage
+     const targetEntity = scene.querySelector(
+    "[mindar-image-target]"
+);
 
+targetEntity.addEventListener("targetFound", () => {
+    console.log("SUCCESS: Business card detected!");
+});
+
+targetEntity.addEventListener("targetLost", () => {
+    console.log("Business card lost!");
+});
     document.getElementById("arContainer").appendChild(scene);
 
     console.log("AR scene created successfully!");
